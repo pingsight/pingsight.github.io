@@ -13,8 +13,16 @@
   --font: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r-m: 12px; --r-l: 16px; --r-xl: 24px; --r-full: 999px;
 }
+/* Dark values: forced by the stored choice (data-theme="dark"), or by the OS while the choice is system (no data-theme). */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1420; --surface: #161E2D; --stroke: #2A3547;
+  --text: #EEF2F8; --text-2: #A6B0C0; --text-3: #8893A5;
+  --primary: #4C8DFF; --primary-soft: #1B2D52;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #0E1420; --surface: #161E2D; --stroke: #2A3547;
     --text: #EEF2F8; --text-2: #A6B0C0; --text-3: #8893A5;
     --primary: #4C8DFF; --primary-soft: #1B2D52;
@@ -31,6 +39,13 @@ a { color: var(--primary); }
 .brand-mark { width: 32px; height: 32px; fill: currentColor; flex: none; }
 .brand-mark .mark-pupil { fill: var(--primary); }
 .brand-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.theme-switch { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--stroke);
+  border-radius: var(--r-full); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.theme-switch:hover { border-color: var(--primary); }
+.theme-switch:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.theme-switch .ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: none; }
+:root:not([data-theme]) .ic-system, :root[data-theme="light"] .ic-light, :root[data-theme="dark"] .ic-dark { display: block; }
 .lang { padding: 6px 14px; border: 1px solid var(--stroke); border-radius: var(--r-full); background: var(--surface);
   color: var(--text); font-size: 13px; font-weight: 500; text-decoration: none; }
 
